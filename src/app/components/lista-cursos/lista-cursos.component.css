@@ -1,0 +1,86 @@
+.overflow-x-auto {
+  overflow-x: auto;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  background: #fff;
+  padding: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #2c3e50;
+  table-layout: fixed;
+}
+
+thead tr {
+  background-color: #2f80ed;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(47, 128, 237, 0.3);
+}
+
+thead th {
+  padding: 16px 24px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  text-align: left;
+  user-select: none;
+  letter-spacing: 0.03em;
+}
+
+tbody tr {
+  background-color: #f9fafb;
+  border-radius: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 5px rgba(44, 62, 80, 0.05);
+}
+
+tbody tr:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(47, 128, 237, 0.2);
+  background-color: #e8f0fe;
+}
+
+tbody td {
+  padding: 14px 20px;
+  font-size: 0.95rem;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+button {
+  font-size: 0.875rem;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  user-select: none;
+}
+
+button.bg-blue-500 {
+  background: linear-gradient(135deg, #4f8ef7, #265ddc);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(79, 142, 247, 0.6);
+}
+
+button.bg-blue-500:hover {
+  background: linear-gradient(135deg, #3b6be3, #1a44b8);
+  box-shadow: 0 6px 20px rgba(26, 68, 184, 0.8);
+}
+
+button.bg-red-500 {
+  background: linear-gradient(135deg, #f24e4e, #d92525);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(242, 78, 78, 0.6);
+}
+
+button.bg-red-500:hover {
+  background: linear-gradient(135deg, #d93232, #a21e1e);
+  box-shadow: 0 6px 20px rgba(162, 30, 30, 0.8);
+}

@@ -1,21 +1,27 @@
 {
-    "usuarios": [
-        {
-            "id": "65a4",
-            "usuario": "Jesus12",
-            "password": "1234567890",
-            "nombre": "JESUS"
-        }
-    ],
-    "cursos": [
-        {
-            "id": "4ece",
-            "nombreCurso": "Matematicas",
-            "descripcion": "ss",
-            "duracion": 50,
-            "instructor": "sd",
-            "fechaInicio": "2025-08-14",
-            "precio": 120
-        }
-    ]
+  "usuarios": [
+    {
+      "id": "65a4",
+      "usuario": "Jesus12",
+      "password": "1234567890",
+      "nombre": "JESUS"
+    },
+    {
+      "id": "6695",
+      "usuario": "Juancc",
+      "password": "1234567890",
+      "nombre": "Juanito"
+    }
+  ],
+  "cursos": [
+    {
+      "id": "a70b",
+      "nombreCurso": "Matematicas",
+      "descripcion": "Matematicas 3 Niveles",
+      "duracion": 150,
+      "instructor": "Jorge",
+      "fechaInicio": "2025-08-09",
+      "precio": 600
+    }
+  ]
 }

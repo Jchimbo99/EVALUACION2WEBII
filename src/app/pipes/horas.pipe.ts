@@ -1,12 +1,15 @@
+
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'horas',
-  standalone: true
+  name: 'duracion',
+  standalone:true
 })
-export class HorasPipe implements PipeTransform {
-  transform(value: number): string {
-    if (value === 1) return '1 hora';
-    return `${value} horas`;
+export class DuracionPipe implements PipeTransform {
+  transform(valor: number | string): string {
+    const n = Number(valor);
+    if (isNaN(n)) return '';
+
+    return n === 1 ? '1 hora' : `${n} horas`;
   }
 }

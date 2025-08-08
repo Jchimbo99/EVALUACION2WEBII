@@ -1,23 +1,17 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { Curso } from '../interface/curso';
 
-export interface Curso {
-  nombreCurso: string;
-  descripcion: string;
-  duracion: number;
-  instructor: string;
-  fechaInicio: string;
-  precio: number;
-}
 
 @Injectable({
   providedIn: 'root'
 })
 export class CursosService {
+
   private API_URL = 'http://localhost:3000/cursos';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getCursos(): Observable<Curso[]> {
     return this.http.get<Curso[]>(this.API_URL);
@@ -27,7 +21,15 @@ export class CursosService {
     return this.http.post<Curso>(this.API_URL, curso);
   }
 
-  deleteCurso(id: number): Observable<any> {
-    return this.http.delete(`${this.API_URL}/${id}`);
+  getCursoById(id: string): Observable<Curso> {
+    return this.http.get<Curso>(`${this.API_URL}/${id}`);
+  }
+
+  deleteCurso(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.API_URL}/${id}`);
+  }
+
+  putCurso(id: string, curso: Curso): Observable<Curso> {
+    return this.http.put<Curso>(`${this.API_URL}/${id}`, curso);
   }
 }

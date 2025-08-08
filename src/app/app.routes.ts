@@ -1,21 +1,28 @@
 import { Routes } from '@angular/router';
 
-import { ListaCursosComponent } from './components/lista-cursos/lista-cursos.component';
-
 import { LoginComponent } from './components/login/login.component';
-
-import { FormularioCursoComponent } from './components/formulario-curso/formulario-curso.component';
 import { RegistroUsuarioComponent } from './components/registro-usuario/registro-usuario.component';
+import { CrearCursoComponent } from './components/crear-curso/crear-curso.component';
+
+import { ListaCursosComponent } from './components/lista-cursos/lista-cursos.component';  
+import { ActualizarCursoComponent } from './components/actualizar-curso/actualizar-curso.component';
+
+import { autenticaGuard } from './guards/autentica.guard';
+import { registroUsuarioGuard } from './guards/registro-usuario.guard';
 
 export const routes: Routes = [
-    { path: 'login', component: LoginComponent },
-    { path: 'cursos', component: ListaCursosComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'registro', component: RegistroUsuarioComponent, canDeactivate: [registroUsuarioGuard] },
 
-    {
-        path: 'crear', component: FormularioCursoComponent
-    },
-    {path:'registro', component:RegistroUsuarioComponent},
+ 
+  { path: 'cursos', component: ListaCursosComponent, canActivate: [autenticaGuard] },
 
-    { path: '', redirectTo: '/login', pathMatch: 'full' },
-    { path: '**', redirectTo: '/login' }
+  
+  { path: 'crear', component: CrearCursoComponent, canActivate: [autenticaGuard] },
+
+
+  { path: 'curso/:id', component: ActualizarCursoComponent, canActivate: [autenticaGuard] },
+
+  { path: '', redirectTo: '/cursos', pathMatch: 'full' },
+  { path: '**', redirectTo: '/cursos' }
 ];

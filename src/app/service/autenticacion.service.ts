@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of, map, switchMap } from 'rxjs';
 
+
 export interface Usuario {
   usuario: string;
   password: string;
@@ -12,6 +13,9 @@ export interface Usuario {
   providedIn: 'root'
 })
 export class AutenticacionService {
+  estaAutenticado(): boolean {
+    throw new Error('Method not implemented.');
+  }
   private usuariosUrl = 'http://localhost:3000/usuarios';
 
   constructor(private http: HttpClient) {}

@@ -1,0 +1,64 @@
+<div class="registro-box">
+    <h2>Crear Nuevo Curso</h2>
+
+    <form [formGroup]="cursoForm" (ngSubmit)="guardarCurso()" action="/crear-curso" method="POST">
+
+        <label for="nombreCurso">Nombre del Curso:</label>
+        <input formControlName="nombreCurso" type="text" id="nombreCurso" name="nombreCurso" required />
+
+        @if (cursoForm.get('nombreCurso')?.invalid && cursoForm.get('nombreCurso')?.touched) {
+        <span class="text-red-500 text-sm">El nombre del curso es obligatorio</span>
+        }
+
+        <label for="descripcion">Descripción:</label>
+        <input formControlName="descripcion" type="text" id="descripcion" name="descripcion" required />
+
+        @if (cursoForm.get('descripcion')?.invalid && cursoForm.get('descripcion')?.touched) {
+        <span class="text-red-500 text-sm">La descripción es obligatoria</span>
+        }
+
+        <label for="duracion">Duración (horas):</label>
+        <input formControlName="duracion" type="number" id="duracion" name="duracion" min="1" required />
+        @if (cursoForm.get('duracion')?.invalid && cursoForm.get('duracion')?.touched) {
+        <span class="text-red-500 text-sm ml-2">La duración es obligatoria y debe ser mayor que 0</span>
+        }
+
+
+        <label for="precio">Precio ($):</label>
+        <input formControlName="precio" type="number" id="precio" name="precio" min="0" step="0.01" required />
+
+        @if (cursoForm.get('precio')?.invalid && cursoForm.get('precio')?.touched) {
+        <span class="text-red-500 text-sm">El precio es obligatorio y no puede ser negativo</span>
+        }
+
+        <label for="instructor">Instructor:</label>
+        <input formControlName="instructor" type="text" id="instructor" name="instructor" required />
+
+        @if (cursoForm.get('instructor')?.invalid && cursoForm.get('instructor')?.touched) {
+        <span class="text-red-500 text-sm">El instructor es obligatorio</span>
+        }
+
+        <label for="fechaInicio">Fecha de inicio:</label>
+        <input formControlName="fechaInicio" type="date" id="fechaInicio" name="fechaInicio" required />
+
+        @if (cursoForm.get('fechaInicio')?.invalid && cursoForm.get('fechaInicio')?.touched) {
+        <span class="text-red-500 text-sm">La fecha de inicio es obligatoria</span>
+        }
+
+        <input type="submit" value="Crear Curso" />
+    </form>
+    
+
+     <div class="flex-1 p-6 border rounded-md bg-gray-50 text-gray-700">
+        <h3 class="text-xl font-semibold mb-4">Curso registrado</h3>
+
+        <p><strong>Nombre:</strong> {{ cursoForm.get('nombreCurso')?.value | uppercase }}</p>
+        
+        <p><strong>Duración:</strong> {{ cursoForm.get('duracion')?.value | duracion }}</p>
+        
+    </div>
+
+
+
+</div>
+

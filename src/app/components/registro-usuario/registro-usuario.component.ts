@@ -18,6 +18,7 @@ export class RegistroUsuarioComponent {
   });
 
   error: string = '';
+  enviado: any;
 
   constructor(private fb: FormBuilder, private authServicio: AutenticacionService, private router: Router) {}
 
@@ -40,8 +41,12 @@ registrar() {
     });
   }
 }
- camposVacios(): boolean {
-    
-    return this.registroForm.invalid;
+camposVacios = () => {
+    if (this.enviado) return false;
+
+    return Object.values(this.registroForm.controls).some(control => {
+      const valor = control.value;
+      return valor && valor.toString().trim() !== '';
+    });
   }
 }

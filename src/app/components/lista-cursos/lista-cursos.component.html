@@ -2,27 +2,26 @@
   <table class="min-w-full text-left text-sm text-gray-500">
     <thead class="bg-gray-50">
       <tr>
-        <th class="px-6 py-3">ID</th>
         <th class="px-6 py-3">Nombre</th>
         <th class="px-6 py-3">Descripción</th>
-        <th class="px-6 py-3">Duración</th>
+        <th class="px-6 py-3">Duración (hrs)</th>
         <th class="px-6 py-3">Instructor</th>
-        <th class="px-6 py-3">Fecha Inicio</th>
+        <th class="px-6 py-3">Fecha de Inicio</th>
         <th class="px-6 py-3">Precio</th>
         <th class="px-6 py-3">Acciones</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let curso of cursos" class="border-b">
-        <td class="px-6 py-4">{{ curso.id }}</td>
         <td class="px-6 py-4">{{ curso.nombreCurso }}</td>
         <td class="px-6 py-4">{{ curso.descripcion }}</td>
-        <td class="px-6 py-4">{{ curso.duracion }} horas</td>
+        <td class="px-6 py-4">{{ curso.duracion }}</td>
         <td class="px-6 py-4">{{ curso.instructor }}</td>
-        <td class="px-6 py-4">{{ curso.fechaInicio }}</td>
-        <td class="px-6 py-4">{{ curso.precio | currency:'USD':'symbol':'1.2-2' }}</td>
+        <td class="px-6 py-4">{{ curso.fechaInicio | date:'mediumDate' }}</td>
+        <td class="px-6 py-4">{{ curso.precio | currency:'USD' }}</td>
         <td class="px-6 py-4">
-          <button (click)="eliminarCurso(curso.id)" class="text-red-600 hover:underline">Eliminar</button>
+          <button [routerLink]="['/curso', curso.id]" class="mr-2 bg-blue-500 text-white px-2 py-1 rounded">Editar</button>
+          <button (click)="eliminarCurso(curso.id)" class="bg-red-500 text-white px-2 py-1 rounded">Eliminar</button>
         </td>
       </tr>
     </tbody>

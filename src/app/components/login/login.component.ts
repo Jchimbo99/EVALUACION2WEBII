@@ -17,13 +17,14 @@ export class LoginComponent {
 
   constructor(private authServicio: AutenticacionService, private router: Router) {}
 
-  login() {
-    this.authServicio.login(this.usuario, this.password).subscribe(exito => {
-      if (exito) {
-        this.router.navigate(['/crear']);
-      } else {
-        this.error = 'Usuario o contraseña incorrectos';
-      }
-    });
-  }
+login() {
+  this.authServicio.login(this.usuario, this.password).subscribe(exito => {
+    if (exito) {
+      
+      this.router.navigate(['crear']);
+    } else {
+      this.error = 'Usuario o contraseña incorrectos';
+    }
+  });
+}
 }
