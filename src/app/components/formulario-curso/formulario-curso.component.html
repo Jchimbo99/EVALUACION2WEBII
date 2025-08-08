@@ -1,0 +1,115 @@
+<form (ngSubmit)="guardarCurso(formulario)" #formulario="ngForm" class="max-w-md mx-auto bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg">
+
+  <h2 class="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-6 text-center">Crear Nuevo Curso</h2>
+
+  <div class="mb-6">
+    <label for="nombreCurso" class="block mb-2 text-sm font-semibold text-gray-700 dark:text-gray-300">
+      Nombre del Curso
+    </label>
+    <input
+      [(ngModel)]="nombreCurso"
+      type="text"
+      id="nombreCurso"
+      name="nombreCurso"
+      placeholder="Introduzca el nombre del curso"
+      required
+      class="w-full px-4 py-3 rounded-md border border-gray-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500
+             dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-200 dark:focus:ring-blue-400"
+    />
+  </div>
+
+  <div class="mb-6">
+    <label for="descripcion" class="block mb-2 text-sm font-semibold text-gray-700 dark:text-gray-300">
+      Descripción
+    </label>
+    <input
+      [(ngModel)]="descripcion"
+      type="text"
+      id="descripcion"
+      name="descripcion"
+      placeholder="Descripción del curso"
+      required
+      class="w-full px-4 py-3 rounded-md border border-gray-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500
+             dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-200 dark:focus:ring-blue-400"
+    />
+  </div>
+
+  <div class="mb-6 grid grid-cols-2 gap-4">
+    <div>
+      <label for="duracion" class="block mb-2 text-sm font-semibold text-gray-700 dark:text-gray-300">
+        Duración (horas)
+      </label>
+      <input
+        [(ngModel)]="duracion"
+        type="number"
+        id="duracion"
+        name="duracion"
+        placeholder="Ejemplo: 40"
+        required
+        min="1"
+        class="w-full px-4 py-3 rounded-md border border-gray-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500
+               dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-200 dark:focus:ring-blue-400"
+      />
+    </div>
+
+    <div>
+      <label for="precio" class="block mb-2 text-sm font-semibold text-gray-700 dark:text-gray-300">
+        Precio ($)
+      </label>
+      <input
+        [(ngModel)]="precio"
+        type="number"
+        id="precio"
+        name="precio"
+        placeholder="Precio del curso"
+        required
+        min="0"
+        step="0.01"
+        class="w-full px-4 py-3 rounded-md border border-gray-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500
+               dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-200 dark:focus:ring-blue-400"
+      />
+    </div>
+  </div>
+
+  <div class="mb-6 grid grid-cols-2 gap-4">
+    <div>
+      <label for="instructor" class="block mb-2 text-sm font-semibold text-gray-700 dark:text-gray-300">
+        Instructor
+      </label>
+      <input
+        [(ngModel)]="instructor"
+        type="text"
+        id="instructor"
+        name="instructor"
+        placeholder="Nombre del instructor"
+        required
+        class="w-full px-4 py-3 rounded-md border border-gray-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500
+               dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-200 dark:focus:ring-blue-400"
+      />
+    </div>
+
+    <div>
+      <label for="fechaInicio" class="block mb-2 text-sm font-semibold text-gray-700 dark:text-gray-300">
+        Fecha de Inicio
+      </label>
+      <input
+        [(ngModel)]="fechaInicio"
+        type="date"
+        id="fechaInicio"
+        name="fechaInicio"
+        required
+        class="w-full px-4 py-3 rounded-md border border-gray-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500
+               dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-200 dark:focus:ring-blue-400"
+      />
+    </div>
+  </div>
+
+  <button
+    type="submit"
+    class="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold py-3 rounded-md shadow-md
+           focus:outline-none focus:ring-4 focus:ring-blue-400 transition duration-200"
+  >
+    Crear Curso
+  </button>
+
+</form>
